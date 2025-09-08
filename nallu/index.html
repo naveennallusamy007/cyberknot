@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Student Task Manager</h1>
+    <p class="tagline">Plan – Track – Finish</p>
+
+    <!-- Add Task Section -->
+    <div class="task-section">
+      <div class="add-task">
+        <h2>Add Task</h2>
+        <input type="text" id="title" placeholder="Title">
+        <textarea id="description" placeholder="Description"></textarea>
+        <input type="date" id="deadline">
+        <select id="status">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <div class="buttons">
+          <button onclick="addTask()">Add Task</button>
+          <button onclick="clearAll()">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Progress Section -->
+      <div class="progress">
+        <h2>Progress</h2>
+        <p id="progressText">0/0 tasks completed</p>
+        <div class="progress-bar">
+          <div id="progressFill"></div>
+        </div>
+        <div class="filters">
+          <select id="filter" onchange="renderTasks()">
+            <option value="All">All</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <select id="sort" onchange="renderTasks()">
+            <option value="Deadline">Deadline</option>
+            <option value="Title">Title</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task List -->
+    <div class="task-list">
+      <h2>Tasks</h2>
+      <ul id="taskContainer"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
